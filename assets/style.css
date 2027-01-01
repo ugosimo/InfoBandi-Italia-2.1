@@ -48,6 +48,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line
 .tile.main small{color:#4a2800;font-size:.88rem}
 .tile.main .go{margin-left:auto;font-size:1.5rem;font-weight:800}
 .badge{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;background:var(--news-ink);color:var(--news);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.salva-wrap{margin-top:12px;text-align:center}
+.salva-wrap[hidden]{display:none}
+.salva-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:.86rem;font-weight:700;color:#e4f0f1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .15s,border-color .15s}
+.salva-btn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
+.salva-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.salva-guida{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(3,28,34,.55);border:1px solid rgba(255,255,255,.24);color:#e4f0f1;font-size:.86rem;line-height:1.4;text-align:left}
+.salva-guida[hidden]{display:none}
+.salva-guida p{margin:0 0 8px}
+.salva-chiudi{font:inherit;font-size:.8rem;font-weight:700;color:#091618;background:#5fb3c0;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,31,.55)}50%{box-shadow:0 0 0 8px rgba(255,138,31,0)}}
 .tile:focus-visible,.btn:focus-visible,.ticker:focus-visible,.totop:focus-visible{outline:3px solid #fff;outline-offset:2px}
 

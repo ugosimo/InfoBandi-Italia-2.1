@@ -20,9 +20,9 @@
 <meta name="theme-color" content="#0d3b45">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2.1.1">
 <title>InfoBandi Italia 2.1</title>
-<link rel="stylesheet" href="assets/style.css?v=2.1.3">
+<link rel="stylesheet" href="assets/style.css?v=2.1.4">
 <link rel="stylesheet" href="assets/guida.css?v=2.1.6">
 <link rel="stylesheet" href="assets/petrolio.css?v=2.1.1">
 <link rel="stylesheet" href="assets/bandi.css?v=2.1.6">
@@ -45,6 +45,13 @@
       <a class="tile" href="#comparatore"><span class="ico" aria-hidden="true">⚖️</span><b>Comparatore fondi</b><small>Confronta costi e rendimenti</small></a>
       <a class="tile" href="#contratto"><span class="ico" aria-hidden="true">📄</span><b>Contratto CCNL</b><small>Testo, tabelle e calcolatori</small></a>
     </nav>
+    <div class="salva-wrap" id="salva-wrap">
+      <button type="button" class="salva-btn" id="salva-btn" aria-expanded="false" aria-controls="salva-guida"><span aria-hidden="true">📲</span>Salva sul telefono</button>
+      <div class="salva-guida" id="salva-guida" hidden>
+        <p id="salva-testo"></p>
+        <button type="button" class="salva-chiudi" id="salva-chiudi">Ho capito</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -187,7 +194,7 @@
 
 <script src="assets/bandi-dati.js?v=20270101-1353"></script>
 <script src="assets/bandi.js?v=2.1.6"></script>
-<script src="assets/app.js?v=2.1.8"></script>
+<script src="assets/app.js?v=2.1.9"></script>
 <script src="assets/premio.js?v=2.1.10"></script>
 <script src="assets/guida.js?v=2.1.13"></script>
 </body>

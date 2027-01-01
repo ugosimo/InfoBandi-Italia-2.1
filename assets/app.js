@@ -121,4 +121,41 @@
       }
     });
   }
+
+  // Pulsante discreto "Salva sul telefono" (senza Service Worker né cookie)
+  var salvaWrap=$('salva-wrap'), salvaBtn=$('salva-btn'), salvaGuida=$('salva-guida'), salvaTesto=$('salva-testo'), salvaChiudi=$('salva-chiudi');
+  if(salvaWrap&&salvaBtn&&salvaGuida&&salvaTesto){
+    var giaApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    var promptSalva=null;
+    if(giaApp){salvaWrap.hidden=true}
+    function testoIstruzioni(){
+      var ua=navigator.userAgent||'';
+      if(/iPad|iPhone|iPod/i.test(ua))return 'Su iPhone/iPad: tocca Condividi (quadratino con freccia in su) e poi «Aggiungi alla schermata Home».';
+      if(/Android/i.test(ua))return 'Su Android: tocca i tre puntini (⋮) in alto a destra e poi «Aggiungi alla schermata Home» (o «Installa app»).';
+      return 'Per salvarla sul telefono aprila da Android o iPhone, oppure su PC usa la stella (Ctrl+D) o l’icona nella barra indirizzi.';
+    }
+    function chiudiGuidaSalva(){salvaGuida.hidden=true;salvaBtn.setAttribute('aria-expanded','false')}
+    function apriGuidaSalva(){salvaTesto.textContent=testoIstruzioni();salvaGuida.hidden=false;salvaBtn.setAttribute('aria-expanded','true')}
+    window.addEventListener('beforeinstallprompt',function(ev){
+      ev.preventDefault();
+      promptSalva=ev;
+    });
+    window.addEventListener('appinstalled',function(){
+      promptSalva=null;
+      chiudiGuidaSalva();
+      salvaWrap.hidden=true;
+    });
+    salvaBtn.addEventListener('click',function(){
+      if(promptSalva){
+        var p=promptSalva;promptSalva=null;
+        p.prompt();
+        if(p.userChoice&&p.userChoice.then){
+          p.userChoice.then(function(r){if(r&&r.outcome==='accepted')salvaWrap.hidden=true;else apriGuidaSalva()});
+        }
+        return;
+      }
+      if(salvaGuida.hidden)apriGuidaSalva();else chiudiGuidaSalva();
+    });
+    if(salvaChiudi)salvaChiudi.addEventListener('click',chiudiGuidaSalva);
+  }
 })();
