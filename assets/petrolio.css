@@ -13,3 +13,213 @@
 .tile:hover,.tile.main:hover{background:rgba(3,28,34,.45)}
 .tile small,.tile.main small{color:#d3e6e8}
 .guida .guida-pausa{background:var(--brand)}
+
+/* Prova grafica v2: mix non ripetitivo (aloni sfalsati, 3 bolle, alone centrale, anelli e micro-trama a puntini) */
+.hero{
+  position:relative;
+  overflow:clip;
+  overflow-x:clip;
+  overflow-y:clip;
+  background:
+    radial-gradient(circle at 86% 12%,rgba(95,179,192,.24) 0%,rgba(95,179,192,0) 42%),
+    radial-gradient(circle at 12% 88%,rgba(255,157,77,.14) 0%,rgba(255,157,77,0) 40%),
+    linear-gradient(160deg,var(--band) 0%,var(--band2) 100%);
+}
+.hero>.wrap{position:relative;z-index:1}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;width:190px;height:120px;
+  z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(228,240,241,.20) 1.3px,transparent 1.4px);
+  background-size:16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at top left,#000 0%,transparent 70%);
+  mask-image:radial-gradient(ellipse at top left,#000 0%,transparent 70%);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:280px;height:110px;
+  bottom:-62px;left:50%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  z-index:0;
+  background:radial-gradient(ellipse,rgba(95,179,192,.16) 0%,rgba(95,179,192,0) 70%);
+  pointer-events:none;
+}
+
+#calcolatore .calc>.panel:first-child,
+#verdict,
+#cometa .panel,
+#comparatore .panel,
+#contratto .panel,
+#contatti .panel{
+  position:relative;
+  overflow:clip;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow);
+}
+#calcolatore .calc>.panel:first-child>*,
+#verdict>*,
+#cometa .panel>*,
+#comparatore .panel>*,
+#contratto .panel>*,
+#contatti .panel>*{position:relative;z-index:1}
+
+#calcolatore .calc>.panel:first-child::before,
+#calcolatore .calc>.panel:first-child::after,
+#verdict::before,
+#verdict::after,
+#cometa .panel::before,
+#cometa .panel::after,
+#comparatore .panel::before,
+#comparatore .panel::after,
+#contratto .panel::before,
+#contratto .panel::after,
+#contatti .panel::before,
+#contatti .panel::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+
+/* 1. Calcolatore: 3 bolle asimmetriche (grande in alto a sinistra, media in basso a destra, tocco caldo piccolo) */
+#calcolatore .calc>.panel:first-child{
+  background:
+    radial-gradient(circle 95px at 8% 10%,rgba(95,179,192,.11) 0%,rgba(95,179,192,0) 72%),
+    radial-gradient(circle 75px at 92% 88%,rgba(31,117,130,.15) 0%,rgba(31,117,130,0) 72%),
+    var(--surface);
+}
+#calcolatore .calc>.panel:first-child::before{
+  width:56px;height:56px;top:16px;right:18px;border-radius:50%;
+  background:rgba(255,157,77,.11);
+}
+#calcolatore .calc>.panel:first-child::after{
+  width:130px;height:130px;bottom:-55px;left:34%;border-radius:50%;
+  border:1.5px solid rgba(95,179,192,.13);
+}
+
+/* 2. Verdetto: alone centrale luminoso dietro la cifra + 1 anello laterale */
+#verdict::before{
+  width:240px;height:240px;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 68%);
+}
+#verdict::after{
+  width:130px;height:130px;top:-42px;right:-34px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.18);
+}
+
+/* 3. Fondo Cometa: micro-trama a puntini sfumata in alto a destra + alone morbido in basso a sinistra */
+#cometa .panel::before{
+  top:0;right:0;width:155px;height:125px;
+  background-image:radial-gradient(rgba(95,179,192,.36) 1.3px,transparent 1.4px);
+  background-size:13px 13px;
+  -webkit-mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 72%);
+}
+#cometa .panel::after{
+  width:185px;height:185px;bottom:-95px;left:12%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(95,179,192,.16) 0%,rgba(95,179,192,0) 70%);
+}
+
+/* 4. Comparatore fondi: 2 anelli concentrici sottili in basso a destra + piccolo alone caldo in alto a sinistra */
+#comparatore .panel::before{
+  width:110px;height:110px;bottom:-38px;right:-26px;
+  border-radius:50%;
+  border:1.5px solid rgba(95,179,192,.22);
+  box-shadow:0 0 0 22px rgba(95,179,192,.06),0 0 0 23.5px rgba(95,179,192,.12);
+}
+#comparatore .panel::after{
+  width:95px;height:95px;top:-38px;left:-26px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,157,77,.13) 0%,rgba(255,157,77,0) 72%);
+}
+
+/* 5. Contratto CCNL: solo 1 ampio bagliore centrale morbido + 2 bolle piccole opposte */
+#contratto .panel{
+  background:
+    radial-gradient(ellipse 75% 85% at 50% 50%,rgba(95,179,192,.11) 0%,rgba(95,179,192,0) 70%),
+    var(--surface);
+}
+#contratto .panel::before{
+  width:68px;height:68px;top:-22px;left:22px;
+  border-radius:50%;
+  background:rgba(95,179,192,.10);
+}
+#contratto .panel::after{
+  width:46px;height:46px;bottom:16px;right:20px;
+  border-radius:50%;
+  border:1.5px solid rgba(95,179,192,.20);
+}
+
+/* 6. Contatti e segnalazioni: alone caldo in alto a destra + puntini leggeri in basso a destra + bolla centrale a sinistra */
+#contatti .panel{
+  background:
+    radial-gradient(circle 120px at 94% 6%,rgba(255,157,77,.14) 0%,rgba(255,157,77,0) 70%),
+    radial-gradient(circle 85px at 0% 52%,rgba(95,179,192,.12) 0%,rgba(95,179,192,0) 72%),
+    var(--surface);
+}
+#contatti .panel::before{
+  bottom:0;right:0;width:140px;height:110px;
+  background-image:radial-gradient(rgba(255,157,77,.28) 1.25px,transparent 1.35px);
+  background-size:13px 13px;
+  -webkit-mask-image:radial-gradient(ellipse at bottom right,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at bottom right,#000 0%,transparent 72%);
+}
+#contatti .panel::after{
+  width:90px;height:90px;top:40%;left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(95,179,192,.09) 0%,rgba(95,179,192,0) 70%);
+}
+
+/* 7. Ultimo bollettino: trama diagonale sfumata stile notiziario + striscia di luce in alto */
+.support{overflow:clip}
+.support>.support-zampa{
+  position:absolute;
+  z-index:0;
+  top:20px;left:18px;
+  width:78px;height:78px;
+  fill:rgba(255,138,31,.14);
+  transform:rotate(-18deg);
+  pointer-events:none;
+}
+
+.bollettino{
+  position:relative;
+  overflow:clip;
+  background:
+    linear-gradient(180deg,rgba(95,179,192,.10) 0%,rgba(95,179,192,0) 46%),
+    var(--surface);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow);
+}
+.bollettino>*{position:relative;z-index:1}
+.bollettino::before{
+  content:"";
+  position:absolute;
+  top:0;right:0;width:190px;height:145px;
+  pointer-events:none;
+  background-image:repeating-linear-gradient(
+    -45deg,
+    rgba(95,179,192,.14) 0px,
+    rgba(95,179,192,.14) 2px,
+    transparent 2px,
+    transparent 11px
+  );
+  -webkit-mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at top right,#000 0%,transparent 72%);
+}
+.bollettino::after{
+  content:"";
+  position:absolute;
+  bottom:-55px;left:50%;
+  width:240px;height:110px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(ellipse,rgba(255,157,77,.09) 0%,rgba(255,157,77,0) 70%);
+}
