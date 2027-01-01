@@ -39,13 +39,13 @@
   var premioB=document.getElementById('premio-spiega'), origine=null;
 
   // Rende importi e percentuali facili da pronunciare: "1.792,10 EUR" -> "1792 euro e 10 centesimi"
-  // Per le voci neurali/moderne lascia "welfare" originale (lo leggono in inglese); solo per le voci piu' vecchie usa "uèlfèr".
+  // Solo le voci neurali/Siri leggono "welfare" bene in inglese; Google Italiano (Android/Chrome) e le voci locali usano "uèlfèr".
   function perVoce(s,voce){
     var out=s.replace(/(\d[\d.]*),(\d\d)\s\u20ac/g,function(_,intero,cent){
       var i=intero.replace(/\./g,''), c=+cent;
       return (i==='1'?'un':i)+' euro'+(c?' e '+(c===1?'un centesimo':c+' centesimi'):'');
     }).replace(/(\d+),(\d+)%/g,'$1 virgola $2 per cento').replace(/(\d+)%/g,'$1 per cento');
-    if(!voce||punti(voce)<60)out=out.replace(/\bwelfare\b/gi,'uèlfèr');
+    if(!voce||punti(voce)<80)out=out.replace(/\bwelfare\b/gi,'uèlfèr');
     return out;
   }
 
