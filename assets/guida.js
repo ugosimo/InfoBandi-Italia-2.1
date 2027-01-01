@@ -25,6 +25,8 @@
       'E qui c’è il contratto nazionale metalmeccanico, in PDF. Il sito non è ufficiale: se hai un dubbio, vale il testo firmato dalle parti.']},
     {titolo:'Sostieni il progetto',dove:'#sostieni .support',frasi:[
       'Se InfoBandi ti è stato utile e ti va, qui puoi offrire un caffè a chi lo porta avanti. Grazie!']},
+    {titolo:'Contatti e segnalazioni',dove:'#contatti',frasi:[
+      'Hai dubbi, vuoi segnalarci qualcosa che non va, oppure proporre un nuovo comune da seguire? Qui puoi scriverci via email.']},
     {titolo:'Fine della guida',dove:'.tiles',frasi:[
       'Tutto qui! Ora tocca a te: scegli un riquadro e comincia. A presto!']}
   ];
@@ -145,7 +147,7 @@
     var mio=giro;
     function guasto(){if(mio===giro){audioGuasto=true;elencaVoci();leggi()}}
     if(!lettore)lettore=new Audio();
-    lettore.src='assets/voce/'+(tappa+1)+'-'+(frase+1)+'.wav?v=2.1.4';
+    lettore.src='assets/voce/'+(tappa+1)+'-'+(frase+1)+'.wav?v=2.1.5';
     lettore.onended=function(){if(mio===giro)prossima()};
     lettore.onerror=guasto;
     var avvio=lettore.play();
