@@ -216,6 +216,45 @@ def summarize_letture_for_gemini(letture_rows: list[list[str]]) -> tuple[str, li
     return joined[:24000], empty_pages, latest_date
 
 
+def discover_gemini_models(api_key: str) -> list[str]:
+    """Scopre dinamicamente i modelli Flash testuali disponibili per generateContent."""
+    fallbacks = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+        headers={"x-goog-api-key": api_key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return fallbacks
+
+    excluded = ("tts", "image", "audio", "embedding", "vision", "live", "robotics", "computer-use", "exp")
+    candidates: list[tuple[tuple, str]] = []
+    for m in data.get("models", []):
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        raw_name = str(m.get("name", ""))
+        short = raw_name.split("/", 1)[-1]
+        low = short.lower()
+        if "flash" not in low or any(tok in low for tok in excluded):
+            continue
+        vm = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
+        ver = float(vm.group(1)) if vm else 0.0
+        is_stable = 1 if "preview" not in low else 0
+        not_lite = 1 if "lite" not in low else 0
+        # Ordina: versione più alta, poi stabile prima di preview, poi standard prima di lite
+        candidates.append(((ver, not_lite, is_stable, -len(short)), short))
+
+    candidates.sort(reverse=True)
+    ordered = [name for _, name in candidates[:4]]
+    for fb in fallbacks:
+        if fb not in ordered:
+            ordered.append(fb)
+    return ordered
+
+
 def call_gemini_bollettino(
     api_key: str,
     letture_text: str,
@@ -252,28 +291,39 @@ def call_gemini_bollettino(
         },
     }).encode("utf-8")
 
-    endpoint = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.5-flash:generateContent"
-    )
-    req = urllib.request.Request(
-        endpoint,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text_out = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text_out)
-    except urllib.error.HTTPError as e:
-        return None, f"Gemini API HTTP {e.code}: mantenuto l'ultimo bollettino valido (fallback sicuro)."
-    except Exception as e:
-        return None, f"Errore risposta Gemini ({type(e).__name__}): mantenuto l'ultimo bollettino valido."
+    models = discover_gemini_models(api_key)
+    parsed = None
+    used_model = ""
+    last_err = ""
+    for model_name in models[:4]:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+        req = urllib.request.Request(
+            endpoint,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text_out = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(text_out)
+            used_model = model_name
+            break
+        except urllib.error.HTTPError as e:
+            last_err = f"HTTP {e.code} su `{model_name}`"
+            if e.code in (404, 429, 500, 503):
+                continue
+            break
+        except Exception as e:
+            last_err = f"{type(e).__name__} su `{model_name}`"
+            continue
+
+    if parsed is None:
+        return None, f"Gemini API non disponibile ({last_err}): mantenuto l'ultimo bollettino valido (fallback sicuro)."
 
     in_breve = [clean_text(str(x)) for x in parsed.get("inBreve", []) if clean_text(str(x))][:4]
     agg_out = []
@@ -306,7 +356,7 @@ def call_gemini_bollettino(
         "inBreve": in_breve,
         "aggiornamenti": agg_out,
     }
-    note = f"Bollettino generato con Gemini API (`gemini-2.5-flash`)."
+    note = f"Bollettino generato con Gemini API (`{used_model}`)."
     if dropped_urls:
         note += f" Rimossi {dropped_urls} link non presenti nell'allowlist delle fonti."
     return bollettino, note
@@ -346,14 +396,14 @@ def canonical_content(payload: dict) -> str:
 def bump_index_version(version_tag: str) -> bool:
     if not INDEX_FILE.exists():
         return False
-    html = INDEX_FILE.read_text(encoding="utf-8")
-    new_html, count = re.subn(
+    raw = INDEX_FILE.read_bytes().decode("utf-8")
+    new_raw, count = re.subn(
         r'assets/bandi-dati\.js\?v=[^"\'>\s]+',
         f"assets/bandi-dati.js?v={version_tag}",
-        html,
+        raw,
     )
-    if count and new_html != html:
-        INDEX_FILE.write_text(new_html, encoding="utf-8")
+    if count and new_raw != raw:
+        INDEX_FILE.write_bytes(new_raw.encode("utf-8"))
         return True
     return False
 
@@ -443,7 +493,9 @@ def main() -> int:
         + json.dumps(new_payload, ensure_ascii=False, indent=2)
         + ";\n"
     )
-    BANDI_FILE.write_text(js_out, encoding="utf-8")
+    if BANDI_FILE.exists() and b"\r\n" in BANDI_FILE.read_bytes():
+        js_out = js_out.replace("\n", "\r\n")
+    BANDI_FILE.write_bytes(js_out.encode("utf-8"))
     ver_tag = now_utc.strftime("%Y%m%d-%H%M")
     bumped = bump_index_version(ver_tag)
     print(f"   Cache-busting index.html aggiornato ({ver_tag}): {bumped}")
