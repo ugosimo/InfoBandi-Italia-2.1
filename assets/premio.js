@@ -16,6 +16,7 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
 
   tappe.push({titolo:'Il tuo premio lordo',dove:PANNELLO,frasi:[
     'Bene, vediamo insieme il tuo premio: '+e(c.L)+' lordi.',
+    'Un promemoria veloce prima di partire: se quest’anno hai già versato altri soldi in welfare o ricevuto buoni spesa o carburante, ricordati di tenerne conto perché i limiti si sommano su tutto l’anno.',
     'La situazione che hai scelto è: '+c.situazioni[c.fig]+'.',
     ['Se invece hai figli a carico, oppure hai meno di 31 anni, scegli il pulsante giusto sotto l’importo: il limite dei fringe benefit cambia.',
      'Se invece non hai figli a carico, scegli il pulsante giusto sotto l’importo. Ce n’è uno anche per chi ha meno di 31 anni.',
