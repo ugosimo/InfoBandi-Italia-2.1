@@ -164,11 +164,11 @@
     if(!voce&&synth.getVoices().length){soloTesto();return}
     attuale=new SpeechSynthesisUtterance(perVoce(TAPPE[tappa].frasi[frase],voce));
     attuale.lang='it-IT';if(voce)attuale.voice=voce;
-    attuale.rate=0.88;
+    attuale.rate=0.80;
     attuale.onstart=function(){if(mio!==giro)return;
       iniziata=true;clearTimeout(timer);
       // se il browser non segnala la fine della frase, si prosegue comunque
-      timer=setTimeout(function(){if(mio===giro)prossima()},7000+attuale.text.length*180);
+      timer=setTimeout(function(){if(mio===giro)prossima()},8000+attuale.text.length*210);
     };
     // alcuni browser integrati nelle app dichiarano finita la frase senza averla letta
     attuale.onend=function(){if(mio===giro)iniziata?prossima():voceGuasta(voce)};
@@ -182,7 +182,7 @@
     if(frase<TAPPE[tappa].frasi.length){
       if(TAPPE!==GUIDA){
         var mioFrase=giro;
-        timer=setTimeout(function(){if(mioFrase===giro)leggi()},650);
+        timer=setTimeout(function(){if(mioFrase===giro)leggi()},950);
       }else{
         leggi();
       }
@@ -198,7 +198,7 @@
     if(tappa<TAPPE.length-1){
       if(TAPPE!==GUIDA){
         var mioTappa=giro;
-        timer=setTimeout(function(){if(mioTappa===giro)vai(tappa+1)},1100);
+        timer=setTimeout(function(){if(mioTappa===giro)vai(tappa+1)},1500);
       }else{
         vai(tappa+1);
       }
