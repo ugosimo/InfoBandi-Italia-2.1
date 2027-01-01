@@ -252,7 +252,16 @@
       render();
     });
   });
-  if(cercaEl)cercaEl.addEventListener('input',render);
+  if(cercaEl){
+    cercaEl.addEventListener('input',render);
+    cercaEl.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'||ev.keyCode===13){
+        ev.preventDefault();
+        render();
+        cercaEl.blur();
+      }
+    });
+  }
 
   renderBollettino();
   aggiornaTicker();

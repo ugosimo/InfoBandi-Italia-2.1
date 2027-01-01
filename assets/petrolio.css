@@ -1,15 +1,11 @@
-/* Tema blu petrolio. In index.html si sceglie il tema caricando petrolio.css, ardesia.css oppure salvia.css
+/* Tema blu petrolio (sempre attivo su desktop e mobile). In index.html si sceglie il tema caricando petrolio.css, ardesia.css oppure salvia.css
    (senza nessuno dei tre il sito torna blu). */
-:root{
-  --bg:#f4f8f8; --ink:#0f2a30; --muted:#4f666b; --line:#d9e5e6;
-  --band:#0d3b45; --band2:#1c6b78; --brand:#17616e;
-  --wel:#17616e; --wel-soft:#e1eff1;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+:root,
+:root[data-theme="dark"]{
   --bg:#091618; --surface:#102326; --ink:#e4f0f1; --muted:#93adb1; --line:#1e3a3f;
   --band:#0a2b32; --band2:#145059; --brand:#1f7582;
   --wel:#5fb3c0; --wel-ink:#091618; --wel-soft:#12333a;
-}}
+}
 
 .brand h1 span{color:#ffa64d}
 .brand p{color:#d9eaec}

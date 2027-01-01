@@ -54,7 +54,37 @@
     return {L:L,cash:cash,wel:wel,diff:diff,inps:inps,inpsPct:inpsPct,imponibile:imponibile,imposta:imposta,impPct:impPct,soglia:soglia,ecc:ecc,bonus:bonus,bonusPct:bonusPct,limite:limit,limiti:LIMITI,situazioni:SITUAZIONI,fig:fig,figli:fig===1};
   }
 
-  ['premio','p-soglia','p-bonus','p-inps','p-imp'].forEach(function(id){$(id).addEventListener('input',calc)});
+  function chiudiTastiera(el){
+    calc();
+    if(el&&el.blur)el.blur();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    if(el&&el.id==='premio'&&num('premio',0)>0){
+      setTimeout(function(){
+        var v=$('verdict');
+        if(v&&v.getBoundingClientRect().top>window.innerHeight*0.72){
+          v.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+      },120);
+    }
+  }
+  var calcForm=$('calc-form');
+  if(calcForm){
+    calcForm.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      chiudiTastiera($('premio'));
+    });
+  }
+  ['premio','p-soglia','p-bonus','p-inps','p-imp'].forEach(function(id){
+    var el=$(id);
+    el.addEventListener('input',calc);
+    el.addEventListener('change',calc);
+    el.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'||ev.keyCode===13){
+        ev.preventDefault();
+        chiudiTastiera(el);
+      }
+    });
+  });
   document.querySelectorAll('.seg button').forEach(function(b){
     b.addEventListener('click',function(){
       fig=+b.dataset.fig;
