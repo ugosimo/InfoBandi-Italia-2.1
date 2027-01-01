@@ -1,0 +1,99 @@
+/* Bacheca Bonus e bandi LIVE — usa le variabili dei temi in style.css / petrolio.css / ardesia.css / salvia.css */
+.bandi-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:0 0 12px;font-size:.86rem;color:var(--muted)}
+.bandi-meta strong{color:var(--ink)}
+
+.bandi-controlli{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow);display:grid;gap:10px}
+.bandi-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bg);border-radius:14px}
+.bandi-seg button{font:inherit;font-weight:700;font-size:.88rem;padding:9px 8px;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.bandi-seg button[aria-pressed="true"]{background:var(--wel);color:var(--wel-ink)}
+.bandi-seg button:focus-visible,.bandi-area button:focus-visible,.bandi-cerca:focus-visible{outline:3px solid var(--wel);outline-offset:2px}
+
+.bandi-area{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bandi-area button{font:inherit;font-weight:700;font-size:.8rem;padding:7px 4px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;white-space:nowrap}
+.bandi-area button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.bandi-area button[data-area="Nazionale"]{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.32);color:#1d4ed8}
+.bandi-area button[data-area="Nazionale"][aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.bandi-area button[data-area="Umbria"]{background:rgba(22,163,74,.09);border-color:rgba(22,163,74,.34);color:#15803d}
+.bandi-area button[data-area="Umbria"][aria-pressed="true"]{background:#15803d;border-color:#15803d;color:#fff}
+.bandi-area button[data-area="Toscana"]{background:rgba(225,29,72,.08);border-color:rgba(225,29,72,.30);color:#be123c}
+.bandi-area button[data-area="Toscana"][aria-pressed="true"]{background:#be123c;border-color:#be123c;color:#fff}
+
+.bandi-cerca{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.bandi-cerca::placeholder{color:var(--muted);opacity:.85}
+
+.bandi-lista{display:grid;gap:12px;margin-bottom:14px}
+.bando-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:grid;gap:8px}
+.bando-card.urgente{border-color:var(--news);border-width:2px;background:linear-gradient(155deg,var(--news-soft),var(--surface) 42%)}
+.bando-card.scaduto{opacity:.72}
+
+.bando-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bando-badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.bando-badge.urgente{background:var(--news);color:var(--news-ink)}
+.bando-badge.aperto{gap:6px;background:var(--wel-soft);color:var(--wel);border:1px solid var(--line)}
+.bando-badge.aperto::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;flex:0 0 auto;animation:pallino-verde 2.2s ease-in-out infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bando-badge.aperto::before{background:#22c55e;animation-name:pallino-verde-dark}}
+@keyframes pallino-verde{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.55);opacity:1}50%{box-shadow:0 0 0 5px rgba(22,163,74,0);opacity:.82}}
+@keyframes pallino-verde-dark{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6);opacity:1}50%{box-shadow:0 0 0 5px rgba(34,197,94,0);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.bando-badge.aperto::before{animation:none}}
+.bando-badge.in_arrivo{background:var(--cash-soft);color:var(--ink);border:1px solid var(--line)}
+.bando-badge.annunciato{background:var(--cash-soft);color:var(--muted);border:1px solid var(--line)}
+.bando-badge.promemoria{background:var(--news-soft);color:var(--warn);border:1px solid var(--warn)}
+.bando-badge.scaduto{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.bando-area{font-size:.74rem;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+.bando-area.area-nazionale{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.30);color:#1d4ed8}
+.bando-area.area-umbria{background:rgba(22,163,74,.09);border-color:rgba(22,163,74,.32);color:#15803d}
+.bando-area.area-toscana{background:rgba(225,29,72,.08);border-color:rgba(225,29,72,.28);color:#be123c}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Nazionale"],
+  :root:not([data-theme="light"]) .bando-area.area-nazionale{background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.38);color:#93c5fd}
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Umbria"],
+  :root:not([data-theme="light"]) .bando-area.area-umbria{background:rgba(74,222,128,.11);border-color:rgba(74,222,128,.35);color:#86efac}
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Toscana"],
+  :root:not([data-theme="light"]) .bando-area.area-toscana{background:rgba(251,113,133,.13);border-color:rgba(251,113,133,.36);color:#fda4af}
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Nazionale"][aria-pressed="true"]{background:#1d4ed8;border-color:#60a5fa;color:#fff}
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Umbria"][aria-pressed="true"]{background:#15803d;border-color:#4ade80;color:#fff}
+  :root:not([data-theme="light"]) .bandi-area button[data-area="Toscana"][aria-pressed="true"]{background:#be123c;border-color:#fb7185;color:#fff}
+}
+
+.bando-card h3{margin:0;font-size:1.06rem;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.bando-ente{margin:0;font-size:.88rem;color:var(--muted);line-height:1.35}
+.bando-scad{margin:0;font-size:.9rem;font-weight:700;color:var(--ink)}
+.bando-scad.urgente{color:var(--warn)}
+
+.bando-dettagli{margin:2px 0 0;box-shadow:none}
+.bando-dettagli summary{font-size:.86rem;font-weight:700;padding:8px 12px;min-height:38px;border-radius:10px;background:var(--bg);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.bando-dettagli[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bando-dettagli p{margin:0;padding:10px 12px;font-size:.88rem;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow-wrap:anywhere}
+
+.bando-azioni{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.bando-link{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:9px 14px;border-radius:999px}
+.bando-link:hover{filter:brightness(1.08)}
+.bando-link:focus-visible{outline:3px solid var(--wel);outline-offset:2px}
+.bando-no-link{font-size:.8rem;color:var(--muted);font-style:italic}
+.bando-seg-data{font-size:.76rem;color:var(--muted)}
+
+.bandi-vuoto{text-align:center;padding:24px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:.93rem}
+
+/* Ultimo bollettino */
+.bollettino{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:15px 16px;margin-bottom:14px;box-shadow:var(--shadow);display:grid;gap:10px}
+.bollettino[hidden]{display:none}
+.bollettino-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.bollettino-head strong{font-size:1rem;color:var(--ink)}
+.bollettino-data{font-size:.8rem;font-weight:700;color:var(--brand)}
+.bollettino-focus{margin:0;font-size:.84rem;color:var(--muted)}
+.bollettino-breve{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem;line-height:1.4;color:var(--ink)}
+.bollettino-agg summary{font-size:.86rem;font-weight:700;padding:8px 12px;min-height:38px;border-radius:10px;background:var(--bg);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.bollettino-agg[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bollettino-agg-lista{padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;display:grid;gap:10px}
+.bollettino-agg-item{font-size:.86rem;line-height:1.4;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.bollettino-agg-item:last-child{padding-bottom:0;border-bottom:0}
+.bollettino-agg-item b{display:block;color:var(--ink);margin-bottom:2px}
+.bollettino-agg-item span{color:var(--muted)}
+.bollettino-agg-item a{display:inline-block;margin-top:4px;font-weight:700;color:var(--brand);text-decoration:none;font-size:.84rem}
+.bollettino-agg-item a:hover{text-decoration:underline}
+
+@media (max-width:480px){
+  .bandi-seg button{font-size:.82rem;padding:9px 4px}
+  .bando-card{padding:14px}
+  .bando-card h3{font-size:1rem}
+}

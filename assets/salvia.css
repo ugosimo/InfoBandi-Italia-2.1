@@ -1,0 +1,18 @@
+/* Tema verde salvia. Per tornare al blu basta togliere da index.html la riga che carica questo file. */
+:root{
+  --bg:#f6f8f4; --ink:#1b2a20; --muted:#56675b; --line:#dfe7df;
+  --band:#4a6652; --band2:#6b8a73; --brand:#4f7259;
+  --wel:#4f7259; --wel-soft:#e6efe7;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#18231c; --ink:#e9f1ea; --muted:#9db0a2; --line:#2a3a2f;
+  --band:#2b4033; --band2:#4a6652; --brand:#4f7a5c;
+  --wel:#8fb59a; --wel-ink:#0f1712; --wel-soft:#1f3326;
+}}
+
+.brand h1 span{color:#ffcf9e}
+.brand p{color:#eaf2eb}
+.tile,.tile.main{background:rgba(20,40,28,.3);border-color:rgba(255,255,255,.22)}
+.tile:hover,.tile.main:hover{background:rgba(20,40,28,.42)}
+.tile small,.tile.main small{color:#e3ede4}
+.guida .guida-pausa{background:var(--brand)}

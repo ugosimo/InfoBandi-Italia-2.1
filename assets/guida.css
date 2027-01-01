@@ -1,0 +1,67 @@
+/* Guida vocale */
+.guida-avvia{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:12px;padding:12px 16px;border-radius:18px;border:0;background:var(--news);color:var(--news-ink);font:inherit;text-align:left;cursor:pointer}
+.guida-avvia>span:first-child{font-size:1.6rem;line-height:1}
+.guida-avvia b{display:block;font-size:1.05rem;line-height:1.2}
+.guida-avvia small{color:#4a2800;font-size:.85rem}
+.guida-avvia:focus-visible{outline-color:#fff}
+
+.guida{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(536px,calc(100% - 24px));margin:0;padding:14px 16px;border-radius:20px;background:var(--surface);color:var(--ink);border:2px solid var(--brand);box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}
+.guida[hidden],.guida [hidden]{display:none!important}
+.guida-testa{display:flex;align-items:center;gap:10px}
+.guida-testa b{flex:1;line-height:1.2}
+.guida-conta{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.guida-testo{margin:6px 0 12px;min-height:4.35em;max-height:35vh;overflow-y:auto}
+.guida-avviso{margin:0 0 12px;font-size:.85rem;color:var(--warn)}
+.guida button{font:inherit;font-weight:700;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.guida button:disabled{opacity:.45;cursor:default}
+.guida .guida-chiudi{width:44px;flex:none}
+.guida-comandi{display:flex;gap:8px}
+.guida-comandi button{flex:1;padding:8px}
+.guida .guida-pausa{background:var(--band2);color:#fff;border-color:transparent}
+
+.guida-qui{outline:4px solid var(--news);outline-offset:6px;border-radius:18px;scroll-margin-top:20px}
+.guida-aperta{padding-bottom:310px}
+.guida-aperta .totop{display:none}
+
+.premio-spiega{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin-top:14px;padding:12px 16px;border:0;border-radius:999px;background:var(--news);color:var(--news-ink);font:inherit;font-weight:800;cursor:pointer}
+
+.guida-voce{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.guida-voce select{flex:1;min-width:0;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+.guida select:focus-visible{outline:3px solid var(--wel);outline-offset:2px}
+
+.guida .guida-figli{width:100%;margin-bottom:8px;padding:8px 16px;background:var(--news);color:var(--news-ink);border-color:transparent}
+
+.panel p.premio-nota{margin-top:8px;font-size:.92rem;color:var(--muted)}
+
+/* Schermata iniziale: tutto blu, l'arancione resta solo sul pulsante della guida e sull'etichetta NEWS */
+.tile.main{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28);animation:none}
+.tile.main:hover{background:rgba(255,255,255,.2)}
+.tile.main small{color:#c9d8ea}
+.tile.main .badge{background:var(--news);color:var(--news-ink)}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.tile-audio{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:var(--news);color:var(--news-ink);white-space:nowrap}
+
+/* Cassa animata su "Ascolta la guida" e NEWS che lampeggia piano su "Bonus e bandi" */
+.cassa{flex:none;overflow:visible}
+.cassa-corpo{fill:currentColor;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;transform-origin:14px 20px;animation:cassa-batte 1.8s ease-in-out infinite}
+.onda{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;animation:cassa-onda 1.8s ease-out infinite}
+.onda2{animation-delay:.2s}.onda3{animation-delay:.4s}
+@keyframes cassa-batte{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}}
+@keyframes cassa-onda{0%,100%{opacity:.15}30%,55%{opacity:1}}
+.tile.main .badge,#bandi .tag{animation:news-lampeggia 2.6s ease-in-out infinite}
+@keyframes news-lampeggia{0%,100%{opacity:1}50%{opacity:.25}}
+/* "Spiegazione premio lordo" si avvicina e si allontana piano; fermo mentre la guida parla */
+#premio-spiega{animation:premio-respira 4s ease-in-out infinite}
+#premio-spiega:hover,#premio-spiega:focus-visible,#premio-spiega:active,.guida-aperta #premio-spiega{animation:none}
+@keyframes premio-respira{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+/* Chi ha chiesto al telefono di ridurre le animazioni vede tutto fermo */
+@media (prefers-reduced-motion:reduce){.cassa-corpo,.onda,.tile.main .badge,#bandi .tag,#premio-spiega{animation:none}}
+
+/* Senza importo il riquadro del risultato non si vede */
+.verdict.vuoto{display:none}
+/* senza importo si nascondono anche le barre e le due tabelle a zero */
+.verdict.vuoto~.panel{display:none}
+
+.guida-situazioni{display:flex;flex-wrap:wrap;gap:8px}
+.guida-situazioni[hidden],.guida-situazioni [hidden]{display:none}
+.guida-situazioni .guida-figli{flex:1 1 140px;width:auto}

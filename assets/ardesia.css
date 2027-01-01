@@ -1,0 +1,21 @@
+/* Tema grigio ardesia caldo. In index.html si sceglie il tema caricando ardesia.css oppure salvia.css
+   (senza nessuno dei due il sito torna blu). */
+:root{
+  --bg:#f8f6f3; --ink:#26221f; --muted:#665f58; --line:#e6e0d9;
+  --band:#45403c; --band2:#6f6761; --brand:#5a534d;
+  --cash:#b3aaa0; --cash-ink:#26221f; --cash-soft:#f0ece7;
+  --wel:#5a534d; --wel-soft:#efeae4;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161412; --surface:#211e1b; --ink:#f1ece6; --muted:#b0a69b; --line:#38332e;
+  --band:#2c2825; --band2:#4d4742; --brand:#6b635c;
+  --cash:#7a7168; --cash-ink:#ffffff; --cash-soft:#2a2622;
+  --wel:#d2c8bc; --wel-ink:#1c1917; --wel-soft:#302b26;
+}}
+
+.brand h1 span{color:#ffb36b}
+.brand p{color:#f0ebe5}
+.tile,.tile.main{background:rgba(25,20,16,.3);border-color:rgba(255,255,255,.2)}
+.tile:hover,.tile.main:hover{background:rgba(25,20,16,.42)}
+.tile small,.tile.main small{color:#ebe5de}
+.guida .guida-pausa{background:var(--brand)}
