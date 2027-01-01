@@ -23,7 +23,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>InfoBandi Italia 2.1</title>
 <link rel="stylesheet" href="assets/style.css?v=2.1.2">
-<link rel="stylesheet" href="assets/guida.css?v=2.1.5">
+<link rel="stylesheet" href="assets/guida.css?v=2.1.6">
 <link rel="stylesheet" href="assets/petrolio.css?v=2.1.1">
 <link rel="stylesheet" href="assets/bandi.css?v=2.1.6">
 </head>
@@ -77,7 +77,7 @@
 
   <section id="calcolatore">
     <h2><span class="ico" aria-hidden="true">🧮</span>Premio di produzione: cash o welfare?</h2>
-    <p class="intro">Inserisci il premio lordo: il calcolatore ti mostra quanto ricevi in busta paga e quanto in welfare, e quale delle due scelte ti conviene.</p>
+    <button type="button" class="premio-spiega" id="premio-spiega"><svg class="cassa" viewBox="0 0 48 40" width="34" height="28" aria-hidden="true"><path class="cassa-corpo" d="M4 14h8L23 5v30L12 26H4z"/><path class="onda onda1" d="M28 14a9 9 0 0 1 0 12"/><path class="onda onda2" d="M33 9.5a15.5 15.5 0 0 1 0 21"/><path class="onda onda3" d="M38 5a22 22 0 0 1 0 30"/></svg>Spiegazione premio lordo</button>
     <div class="calc">
 
     <div class="panel">
@@ -91,7 +91,6 @@
         <button type="button" data-fig="2" aria-pressed="false">Meno di 31 anni, senza figli</button>
       </div>
       <div class="rule"><strong>Il 15% di extra si calcola solo sulla parte oltre i <span id="soglia-txt">1.000 €</span>.</strong><br><span id="rule-calc"></span></div>
-      <button type="button" class="premio-spiega" id="premio-spiega"><svg class="cassa" viewBox="0 0 48 40" width="34" height="28" aria-hidden="true"><path class="cassa-corpo" d="M4 14h8L23 5v30L12 26H4z"/><path class="onda onda1" d="M28 14a9 9 0 0 1 0 12"/><path class="onda onda2" d="M33 9.5a15.5 15.5 0 0 1 0 21"/><path class="onda onda3" d="M38 5a22 22 0 0 1 0 30"/></svg>Spiegazione premio lordo</button>
     </div>
 
     <div id="verdict" class="verdict" aria-live="polite"></div>

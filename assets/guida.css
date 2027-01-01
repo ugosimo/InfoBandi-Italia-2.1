@@ -23,7 +23,7 @@
 .guida-aperta{padding-bottom:310px}
 .guida-aperta .totop{display:none}
 
-.premio-spiega{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin-top:14px;padding:12px 16px;border:0;border-radius:999px;background:var(--news);color:var(--news-ink);font:inherit;font-weight:800;cursor:pointer}
+.premio-spiega{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:8px 0 14px;padding:12px 16px;border:0;border-radius:999px;background:var(--news);color:var(--news-ink);font:inherit;font-weight:800;cursor:pointer}
 
 .guida-voce{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
 .guida-voce select{flex:1;min-width:0;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
@@ -53,7 +53,7 @@
 /* "Spiegazione premio lordo" si avvicina e si allontana piano; fermo mentre la guida parla */
 #premio-spiega{animation:premio-respira 4s ease-in-out infinite}
 #premio-spiega:hover,#premio-spiega:focus-visible,#premio-spiega:active,.guida-aperta #premio-spiega{animation:none}
-@keyframes premio-respira{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+@keyframes premio-respira{0%,100%{transform:scale(.97)}50%{transform:scale(1.02)}}
 /* Chi ha chiesto al telefono di ridurre le animazioni vede tutto fermo */
 @media (prefers-reduced-motion:reduce){.cassa-corpo,.onda,.tile.main .badge,#bandi .tag,#premio-spiega{animation:none}}
 
