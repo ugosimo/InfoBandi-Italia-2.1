@@ -81,6 +81,17 @@ h2 .ico{font-size:1.3rem}
 .support .btn.coffee:hover{transform:translateY(-2px) scale(1.02)}
 .support .small{font-size:.8rem;margin-top:12px;color:var(--muted)}
 
+/* Contatti */
+.contatti-azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.contatti-azioni .btn{margin-top:0;flex:1 1 180px;text-align:center}
+.btn.btn-sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.btn-sec:hover{border-color:var(--wel);color:var(--wel)}
+.contatti-indirizzo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.contatti-mail{color:var(--wel);font-weight:700;font-size:.95rem;text-underline-offset:3px;word-break:break-all}
+.contatti-copia{margin-left:auto;font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.contatti-copia:hover{border-color:var(--wel);color:var(--wel)}
+.contatti-copia.copiata{background:var(--wel);color:var(--wel-ink);border-color:var(--wel)}
+
 /* Bandi */
 #bandi .panel{border:2px solid var(--news);background:linear-gradient(135deg,var(--news-soft),var(--surface) 70%)}
 #bandi .btn{background:var(--news);color:var(--news-ink);font-size:1.05rem;padding:14px 22px}
