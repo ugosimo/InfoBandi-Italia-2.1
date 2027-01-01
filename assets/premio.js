@@ -26,14 +26,14 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
 
   var cash=[
     'Partiamo dal cash. Il tuo premio è di '+e(c.L)+'.',
-    'Prima si tolgono i contributi INPS, '+p(c.inpsPct)+': sono '+e(c.inps)+'. Ma non sono soldi persi: vanno nella tua pensione.',
+    'Prima si tolgono i contributi INPS, '+p(c.inpsPct)+': sono '+e(c.inps)+'.',
     'Ti resta l’imponibile, cioè la cifra su cui si calcola l’imposta: '+e(c.imponibile)+'.',
     'Poi si toglie l’imposta sostitutiva, '+p(c.impPct)+': sono '+e(c.imposta)+'.'];
   if(c.L>5000)cash.push('Occhio però: l’imposta agevolata vale per premi fino a 5.000,00 € l’anno. Il tuo è più alto, quindi il netto reale può essere più basso.');
   cash.push('Ed ecco quello che ti arriva in busta paga: '+e(c.cash)+' netti.');
-  tappe.push({titolo:'Se scegli il cash',dove:'#t-cash',pausa:5,frasi:cash});
+  tappe.push({titolo:'Se scegli il cash',dove:'#t-cash',pausa:5,velocita:0.80,frasi:cash});
 
-  var wel=['Passiamo al welfare. Qui non paghi né tasse né contributi. Tieni presente, però, che quella somma non viene versata per la tua pensione.'];
+  var wel=['Passiamo al welfare. Qui non paghi né tasse né contributi.'];
   if(c.bonus>0)wel.push(
     'La parte del tuo premio oltre la soglia di '+e(c.soglia)+' è di '+e(c.ecc)+'.',
     'E qui c’è una bella notizia: su questa parte hai un extra aziendale, '+p(c.bonusPct)+'. Sono '+e(c.bonus)+' in più per te.');
@@ -43,7 +43,7 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
     'Se è solo una parte del premio, prova a scrivere il premio intero: la soglia si conta sul totale.');
   wel.push('In totale hai '+e(c.wel)+' di welfare.');
   if(c.L>5000)wel.push('Occhio anche qui: il limite di 5.000,00 € l’anno vale pure per il premio convertito in welfare. Sulla parte oltre il limite puoi pagare le tasse, quindi chiedi conferma all’ufficio paghe.');
-  tappe.push({titolo:'Se scegli il welfare',dove:'#t-wel',pausa:5,frasi:wel});
+  tappe.push({titolo:'Se scegli il welfare',dove:'#t-wel',pausa:5,velocita:0.80,frasi:wel});
 
   var conf=['Allora, mettiamoli a confronto: '+e(c.cash)+' netti in busta paga, oppure '+e(c.wel)+' di welfare.'];
   if(c.diff>0.005)conf.push('Con il welfare ricevi '+e(c.diff)+' in più.');
