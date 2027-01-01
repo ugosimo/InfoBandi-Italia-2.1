@@ -69,9 +69,8 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
   if(c.fig===2)fringe.push('Una cosa da sapere: il limite di 2.000,00 € per chi non ha ancora compiuto 31 anni vale per il 2027. Se li compi durante l’anno, chiedi conferma all’ufficio paghe.');
   if(oltre)fringe.push(
     'Niente paura: la parte che supera il limite resta comunque nel tuo welfare. Solo che non puoi più spenderla come fringe benefit.',
-    'Ti do un’idea: se il piano welfare della tua azienda lo prevede, puoi usarla per '+(c.figli?'l’abbonamento ai mezzi pubblici, tuo e dei tuoi figli.':'il tuo abbonamento ai mezzi pubblici.'),
-    c.figli?'Oppure per le spese scolastiche dei figli, per la baby-sitter, o per i buoni della mensa interna.':'Oppure per i buoni della mensa interna.',
-    'E fai un giro sulla piattaforma welfare della tua azienda: magari trovi qualcosa che fa proprio al caso tuo.');
+    'Ti do un’idea: se il piano welfare della tua azienda lo prevede, puoi usarla per '+(c.figli?'l’abbonamento ai mezzi pubblici, tuo e dei tuoi figli, per le spese scolastiche, oppure per i buoni della mensa interna.':'il tuo abbonamento ai mezzi pubblici, oppure per i buoni della mensa interna.'),
+    'Vai anche nella parte rimborsi della tua piattaforma welfare: lì puoi trovare altre cose che possono esserti utili.');
   if(!cambiata)fringe.push([
     'E se invece hai figli a carico, oppure hai meno di 31 anni? Nel 2027, in tutti e due i casi, il limite sale a 2.000,00 €.',
     'E se invece non hai figli a carico? Il limite è di 1.000,00 €. Ma se hai meno di 31 anni, nel 2027 resta di 2.000,00 €.',
