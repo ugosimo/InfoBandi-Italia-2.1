@@ -39,11 +39,14 @@
   var premioB=document.getElementById('premio-spiega'), origine=null;
 
   // Rende importi e percentuali facili da pronunciare: "1.792,10 EUR" -> "1792 euro e 10 centesimi"
-  function perVoce(s){
-    return s.replace(/(\d[\d.]*),(\d\d)\s\u20ac/g,function(_,intero,cent){
+  // Per le voci neurali/moderne lascia "welfare" originale (lo leggono in inglese); solo per le voci piu' vecchie usa "uèlfèr".
+  function perVoce(s,voce){
+    var out=s.replace(/(\d[\d.]*),(\d\d)\s\u20ac/g,function(_,intero,cent){
       var i=intero.replace(/\./g,''), c=+cent;
       return (i==='1'?'un':i)+' euro'+(c?' e '+(c===1?'un centesimo':c+' centesimi'):'');
     }).replace(/(\d+),(\d+)%/g,'$1 virgola $2 per cento').replace(/(\d+)%/g,'$1 per cento');
+    if(!voce||punti(voce)<60)out=out.replace(/\bwelfare\b/gi,'uèlfèr');
+    return out;
   }
 
   var synth=window.speechSynthesis, conVoce=!!(synth&&window.SpeechSynthesisUtterance);
@@ -159,12 +162,13 @@
     ferma();parla=true;aggiorna();
     var mio=giro, iniziata=false, voce=voceItaliana();
     if(!voce&&synth.getVoices().length){soloTesto();return}
-    attuale=new SpeechSynthesisUtterance(perVoce(TAPPE[tappa].frasi[frase]));
+    attuale=new SpeechSynthesisUtterance(perVoce(TAPPE[tappa].frasi[frase],voce));
     attuale.lang='it-IT';if(voce)attuale.voice=voce;
+    attuale.rate=0.88;
     attuale.onstart=function(){if(mio!==giro)return;
       iniziata=true;clearTimeout(timer);
       // se il browser non segnala la fine della frase, si prosegue comunque
-      timer=setTimeout(function(){if(mio===giro)prossima()},6000+attuale.text.length*150);
+      timer=setTimeout(function(){if(mio===giro)prossima()},7000+attuale.text.length*180);
     };
     // alcuni browser integrati nelle app dichiarano finita la frase senza averla letta
     attuale.onend=function(){if(mio===giro)iniziata?prossima():voceGuasta(voce)};
@@ -175,7 +179,15 @@
 
   function prossima(){
     frase++;
-    if(frase<TAPPE[tappa].frasi.length){leggi();return}
+    if(frase<TAPPE[tappa].frasi.length){
+      if(TAPPE!==GUIDA){
+        var mioFrase=giro;
+        timer=setTimeout(function(){if(mioFrase===giro)leggi()},650);
+      }else{
+        leggi();
+      }
+      return;
+    }
     // "pausa" (in secondi): tempo per controllare i numeri prima della tappa successiva
     if(TAPPE[tappa].pausa){
       ferma();parla=true;aggiorna();
@@ -183,7 +195,15 @@
       timer=setTimeout(function(){if(mio===giro)vai(tappa+1)},TAPPE[tappa].pausa*1000);
       return;
     }
-    if(tappa<TAPPE.length-1){vai(tappa+1);return}
+    if(tappa<TAPPE.length-1){
+      if(TAPPE!==GUIDA){
+        var mioTappa=giro;
+        timer=setTimeout(function(){if(mioTappa===giro)vai(tappa+1)},1100);
+      }else{
+        vai(tappa+1);
+      }
+      return;
+    }
     ferma();aggiorna();
   }
 
