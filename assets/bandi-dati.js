@@ -1,31 +1,37 @@
-/* File generato automaticamente da aggiorna_bandi.py (sola lettura). */
+/* File generato automaticamente da .github/scripts/aggiorna_bandi_cloud.py (sola lettura). */
 window.INFOBANDI_BANDI = {
-  "aggiornato": "01/01/2027 13:03",
+  "aggiornato": "01/01/2027 13:53 UTC",
   "aggiornatoISO": "2027-01-01",
   "fonte": "Scadenzario InfoBandi + Ultimo bollettino",
   "bollettino": {
     "titolo": "🔵 BANDI E AGEVOLAZIONI",
-    "focus": "Focus Regioni, Lavoratori e Misure Nazionali",
-    "data": "Venerdì 01/01/2027",
+    "focus": "Misure nazionali per famiglie, sostegno agli studenti universitari e lavoro",
+    "data": "01/01/2027",
     "inBreve": [
-      "Chiusi al 31/12/2026 i termini per il Nuovo Bonus mamme 2026 (INPS) e per l'annullamento dei Vouchersalute non usufruiti 2026 (Metasalute).",
-      "Pubblicato il nuovo Regolamento del Fondo Metasalute 2027 e adottati gli elenchi ADiSU Umbria per la Mobilità Internazionale 2026/2027."
+      "INPS mette a disposizione le informazioni ufficiali e la scheda di servizio relativa al Nuovo Bonus mamme.",
+      "ADiSU Umbria ha adottato l'avviso per contributi economici straordinari rivolti agli studenti universitari in no tax e low tax area.",
+      "ARPAL Umbria segnala annunci e inserimenti lavorativi dedicati a persone con disabilità e categorie protette (L. 68/99)."
     ],
     "aggiornamenti": [
       {
-        "titolo": "Fondo Metasalute – Aggiornamento Regolamento del Fondo 2027",
-        "testo": "Pubblicato il 23/12/2026 l'aggiornamento del Regolamento nella sezione dedicata del portale in vista del nuovo biennio sanitario 2027-2028.",
+        "titolo": "INPS – Nuovo Bonus mamme",
+        "testo": "Scheda informativa e di accesso al servizio per il sostegno economico destinato alle lavoratrici madri.",
+        "link": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.nuovo-bonus-mamme-2026.html"
+      },
+      {
+        "titolo": "ADiSU Umbria – Contributi straordinari per studenti no tax e low tax area (a.a. 2026/2027)",
+        "testo": "Adozione dell'avviso per l'erogazione straordinaria di contributi a supporto degli studenti universitari a basso reddito.",
+        "link": "https://www.adisu.umbria.it/altri-benefici-concorso/bando/2026-2027/concessione-straordinaria-di-contributi-economici-favore"
+      },
+      {
+        "titolo": "ARPAL Umbria – Offerte di lavoro per categorie protette (L. 68/99)",
+        "testo": "Sezione con gli avvisi di impiego attivi riservati a persone con disabilità e categorie protette in ambito regionale.",
+        "link": "https://www.arpalumbria.it/offerte-lavoro-l68-disabili-categorie-protette"
+      },
+      {
+        "titolo": "Fondo Metasalute – Aggiornamento regolamento del fondo",
+        "testo": "Pubblicate le novità regolamentari per i lavoratori iscritti al fondo di assistenza sanitaria integrativa.",
         "link": "https://www.fondometasalute.it/2026/12/23/aggiornamento-regolamento-del-fondo-2027/"
-      },
-      {
-        "titolo": "ADiSU Umbria – Contributo Mobilità Internazionale a.a. 2026/2027",
-        "testo": "Adottati il 21/12/2026 gli elenchi degli studenti idonei beneficiari, non idonei/esclusi e idonei con riserva.",
-        "link": "https://www.adisu.umbria.it/altri-benefici-concorso/graduatoria-aggiudicazione/2026-2027/bando-di-concorso-aa-20262027"
-      },
-      {
-        "titolo": "INPS – Nuovo Bonus mamme 2026 e Fondo Metasalute – Vouchersalute 2026",
-        "testo": "Chiusa ieri 31/12/2026 la finestra ordinaria per le domande del Nuovo Bonus mamme 2026 (resta fino al 31/01/2027 solo per chi ha maturato il requisito nel mese di dicembre 2026) e il termine per l'annullamento dei Vouchersalute 2026 non usufruiti.",
-        "link": ""
       }
     ]
   },
@@ -278,19 +284,6 @@ window.INFOBANDI_BANDI = {
       "note": "Iscrizione ai corsi della Scuola di Musica Giacomo Puccini. Domanda online su elixForms entro il 31/12/2026 ore 23:59."
     },
     {
-      "titolo": "Nuovo Bonus mamme 2026",
-      "ente": "INPS",
-      "territorio": "Nazionale",
-      "area": "Nazionale",
-      "stato": "scadenza",
-      "tipoLabel": "Scadenza",
-      "data": "2026-12-31",
-      "dataLabel": "31/12/2026",
-      "segnalato": "30/10/2026",
-      "link": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.nuovo-bonus-mamme-2026.html",
-      "note": "Integrazione 60 euro/mese (fino a 720 euro netti, Circ. INPS 106/2026 e Mess. 3343/2026) per madri dipendenti (anche tempo determinato) e autonome con 2 figli (<10 anni) o 3+ figli (<18 anni, se senza esonero contributivo pieno)."
-    },
-    {
       "titolo": "Scadenza ISEE 2026",
       "ente": "INPS",
       "territorio": "Nazionale",
@@ -317,6 +310,19 @@ window.INFOBANDI_BANDI = {
       "note": "Laureati fino a 35 anni residenti in Toscana, rimborso iscrizione fino a 4.500 euro, ISEE fino a 36.000 euro."
     },
     {
+      "titolo": "Borse DSU per studenti con disabilità a.a. 2026/2027",
+      "ente": "Giovanisì / Regione Toscana",
+      "territorio": "Toscana",
+      "area": "Toscana",
+      "stato": "scadenza",
+      "tipoLabel": "Scadenza",
+      "data": "2027-01-15",
+      "dataLabel": "15/01/2027",
+      "segnalato": "01/01/2027",
+      "link": "https://giovanisi.it/bando/borse-dsu-per-studenti-con-disabilita-26-27/",
+      "note": "Provv. Dir. DSU Toscana n. 93 del 09/12/2026. Contributo fino a 1.000 €, mensa gratuita e posto alloggio gratuito (fino a disponibilità). Requisiti: disabilità art. 3 c. 1 L. 104/92 (o D.Lgs. 62/2024) o invalidità ≥ 66%; ISEE ≤ 34.600 €, ISPE ≤ 70.000 €. Scadenze: 15/01/2027 per l'alloggio (eventuale finestra residua fino al 15/02/2027); 15/02/2027 per contributo e mensa. Domanda online su Sportello Studente DSU Toscana (SPID/CIE). Verificare sempre sul bando ufficiale."
+    },
+    {
       "titolo": "Nuovo Bonus mamme 2026: domande per requisiti maturati a dicembre",
       "ente": "INPS",
       "territorio": "Nazionale",
@@ -327,7 +333,7 @@ window.INFOBANDI_BANDI = {
       "dataLabel": "31/01/2027",
       "segnalato": "30/10/2026",
       "link": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.nuovo-bonus-mamme-2026.html",
-      "note": "Domande aperte dal 20/10/2026. Termine ordinario 31/12/2026; chi matura i requisiti a dicembre 2026 ha tempo fino al 31/01/2027. Fonte: Informazione Fiscale 20/10/2026"
+      "note": "Integrazione 60 euro/mese (fino a 720 euro netti, Circ. INPS 106/2026 e Mess. 3343/2026) per madri dipendenti (anche tempo determinato) e autonome con 2 figli (<10 anni) o 3+ figli (<18 anni, se senza esonero contributivo pieno)."
     },
     {
       "titolo": "Nidi d'infanzia comunali: domanda mensile a.e. 2026/2027",
@@ -380,19 +386,6 @@ window.INFOBANDI_BANDI = {
       "segnalato": "",
       "link": "https://www.dsu.toscana.it/borsa-di-studio",
       "note": "Data indicativa: nel 2026 domande dal 20/07 al 07/09. La pagina è in Archivio fino ad allora"
-    },
-    {
-      "titolo": "Borse DSU per studenti con disabilità a.a. 2026/2027",
-      "ente": "Giovanisì / Regione Toscana",
-      "territorio": "Toscana",
-      "area": "Toscana",
-      "stato": "scadenza",
-      "tipoLabel": "Scadenza",
-      "data": "2027-01-15",
-      "dataLabel": "15/01/2027",
-      "segnalato": "01/01/2027",
-      "link": "https://giovanisi.it/bando/borse-dsu-per-studenti-con-disabilita-26-27/",
-      "note": "Provv. Dir. DSU Toscana n. 93 del 09/12/2026. Contributo fino a 1.000 €, mensa gratuita e posto alloggio gratuito (fino a disponibilità). Requisiti: disabilità art. 3 c. 1 L. 104/92 (o D.Lgs. 62/2024) o invalidità ≥ 66%; ISEE ≤ 34.600 €, ISPE ≤ 70.000 €. Scadenze: 15/01/2027 per l'alloggio (eventuale finestra residua fino al 15/02/2027); 15/02/2027 per contributo e mensa. Domanda online su Sportello Studente DSU Toscana (SPID/CIE). Verificare sempre sul bando ufficiale."
     },
     {
       "titolo": "Contributi acquisto prima casa per giovani coppie, famiglie monoparentali e single",
