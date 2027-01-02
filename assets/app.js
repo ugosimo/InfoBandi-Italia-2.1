@@ -11,12 +11,45 @@
   var fig=0; // 0 senza figli a carico, 1 con figli a carico, 2 meno di 31 anni senza figli
   var LIMITI=[1000,2000,2000], SITUAZIONI=['senza figli a carico','con figli a carico','meno di 31 anni, senza figli a carico'];
   function num(id,def){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:def}
+  function cent(n){return Math.round((n+Math.sign(n)*1e-9)*100)/100}
+  function fmtPct(v){return v.toLocaleString('it-IT',{maximumFractionDigits:2})+'%'}
+  function leggiParam(id,errId,nome,def,min,max,unita,nota){
+    var el=$(id), err=$(errId), raw=String(el.value).trim(), avviso='';
+    var fmt=function(x){return unita==='€'?eur.format(x):fmtPct(x)};
+    var val=def;
+    if(raw===''){
+      avviso=nome+' vuota: per ora il calcolo usa '+fmt(def)+'. Inserisci un valore tra '+fmt(min)+' e '+fmt(max)+(nota?' ('+nota+')':'')+'.';
+    }else{
+      var n=parseFloat(raw.replace(',','.'));
+      if(!isFinite(n)){
+        avviso=nome+' non valida: per ora il calcolo usa '+fmt(def)+'. Inserisci un valore tra '+fmt(min)+' e '+fmt(max)+'.';
+      }else if(n<min||n>max){
+        val=Math.min(max,Math.max(min,n));
+        avviso=nome+' fuori intervallo ('+fmt(min)+'–'+fmt(max)+')'+(nota?', '+nota:'')+': per ora il calcolo usa '+fmt(val)+'.';
+      }else{
+        val=n;
+      }
+    }
+    if(avviso){el.setAttribute('aria-invalid','true');if(err){err.textContent=avviso;err.hidden=false}}
+    else{el.removeAttribute('aria-invalid');if(err){err.textContent='';err.hidden=true}}
+    return {val:val,avviso:avviso};
+  }
   function rows(r){return r.map(function(x){return '<tr class="'+(x[2]||'')+'"><td>'+x[0]+'</td><td class="'+(x[3]||'')+'">'+x[1]+'</td></tr>'}).join('')}
 
   function calc(){
-    var L=num('premio',0), bonusPct=num('p-bonus',15)/100, inpsPct=num('p-inps',9.49)/100, impPct=num('p-imp',1)/100;
-    var inps=L*inpsPct, imponibile=L-inps, imposta=imponibile*impPct, cash=imponibile-imposta;
-    var soglia=num('p-soglia',1000), ecc=Math.max(0,L-soglia), bonus=ecc*bonusPct, wel=L+bonus, diff=wel-cash;
+    var L=cent(num('premio',0));
+    var pSoglia=leggiParam('p-soglia','err-soglia','Soglia bonus',1000,0,50000,'€');
+    var pBonus=leggiParam('p-bonus','err-bonus','Percentuale extra welfare',15,0,100,'%');
+    var pInps=leggiParam('p-inps','err-inps','Aliquota INPS',9.49,0,25,'%','tipico 9,19% o 9,49%');
+    var pImp=leggiParam('p-imp','err-imp','Imposta sostitutiva',1,0,50,'%');
+    var soglia=cent(pSoglia.val), bonusPct=pBonus.val/100, inpsPct=pInps.val/100, impPct=pImp.val/100;
+    var inps=cent(L*inpsPct), imponibile=cent(L-inps), imposta=cent(imponibile*impPct), cash=cent(imponibile-imposta);
+    var ecc=cent(Math.max(0,L-soglia)), bonus=cent(ecc*bonusPct), wel=cent(L+bonus), diff=cent(wel-cash);
+    var avvisi=[pSoglia.avviso,pBonus.avviso,pInps.avviso,pImp.avviso].filter(Boolean);
+    var pa=$('params-avviso');
+    if(pa){
+      pa.innerHTML=avvisi.length?'<div class="note warn"><strong>Controlla i parametri:</strong><br>'+avvisi.join('<br>')+'</div>':'';
+    }
     $('soglia-txt').textContent=eur.format(soglia);
     $('rule-calc').textContent=ecc>0?'Eccedenza '+eur.format(ecc)+' × '+(bonusPct*100).toLocaleString('it-IT',{maximumFractionDigits:2})+'% = '+eur.format(bonus)+' di extra.':'Sotto la soglia non c’è nessun extra: aggiungi l’eccedenza per vederlo.';
 
@@ -47,7 +80,7 @@
 
     var limit=LIMITI[fig], f=$('fringe');
     if(L>0){
-      if(wel>limit){f.innerHTML='<div class="note warn"><div class="exc-label">Eccedenza oltre il limite fringe benefit</div><div class="exc-big">'+eur.format(wel-limit)+'</div>Controllo fringe benefit: il totale welfare ('+eur.format(wel)+') supera il limite di '+eur.format(limit)+'. Questa parte resta comunque nel tuo welfare, ma non puoi più spenderla come fringe benefit.</div>'}
+      if(wel>limit){f.innerHTML='<div class="note warn"><div class="exc-label">Eccedenza oltre il limite fringe benefit</div><div class="exc-big">'+eur.format(cent(wel-limit))+'</div>Controllo fringe benefit: il totale welfare ('+eur.format(wel)+') supera il limite di '+eur.format(limit)+'. Questa parte resta comunque nel tuo welfare, ma non puoi più spenderla come fringe benefit.</div>'}
       else{f.innerHTML='<div class="note">Controllo fringe benefit: sei entro il limite di '+eur.format(limit)+' ('+SITUAZIONI[fig]+').</div>'}
       if(fig===2)f.innerHTML+='<div class="note">Il limite di 2.000 € per chi non ha ancora compiuto 31 anni vale per il 2027. La legge non precisa a quale data si conta l’età: se li compi durante l’anno, chiedi conferma all’ufficio paghe.</div>';
     } else f.innerHTML='';

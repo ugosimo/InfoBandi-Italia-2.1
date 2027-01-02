@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest?v=2.1.1">
 <title>InfoBandi Italia 2.1</title>
-<link rel="stylesheet" href="assets/style.css?v=2.1.4">
+<link rel="stylesheet" href="assets/style.css?v=2.1.5">
 <link rel="stylesheet" href="assets/guida.css?v=2.1.6">
 <link rel="stylesheet" href="assets/petrolio.css?v=2.1.7">
 <link rel="stylesheet" href="assets/bandi.css?v=2.1.6">
@@ -109,6 +109,7 @@
       </div>
     </div>
 
+    <div id="params-avviso" role="alert" aria-live="polite"></div>
     <div id="tetto"></div>
     <div id="fringe"></div>
 
@@ -118,10 +119,10 @@
     <details>
       <summary>Modifica i parametri</summary>
       <div class="params">
-        <div><label for="p-soglia">Soglia oltre cui si applica il bonus</label><div class="field"><input id="p-soglia" type="number" inputmode="decimal" enterkeyhint="done" step="any" value="1000"><span>€</span></div></div>
-        <div><label for="p-bonus">Percentuale extra welfare</label><div class="field"><input id="p-bonus" type="number" inputmode="decimal" enterkeyhint="done" step="any" value="15"><span>%</span></div></div>
-        <div><label for="p-inps">Aliquota INPS dipendente (9,19% nelle aziende fino a 15 dipendenti)</label><div class="field"><input id="p-inps" type="number" inputmode="decimal" enterkeyhint="done" step="any" value="9.49"><span>%</span></div></div>
-        <div><label for="p-imp">Imposta sostitutiva</label><div class="field"><input id="p-imp" type="number" inputmode="decimal" enterkeyhint="done" step="any" value="1"><span>%</span></div></div>
+        <div><label for="p-soglia">Soglia oltre cui si applica il bonus</label><div class="field"><input id="p-soglia" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="50000" step="any" value="1000" aria-describedby="err-soglia"><span>€</span></div><p class="param-err" id="err-soglia" role="alert" hidden></p></div>
+        <div><label for="p-bonus">Percentuale extra welfare</label><div class="field"><input id="p-bonus" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="100" step="any" value="15" aria-describedby="err-bonus"><span>%</span></div><p class="param-err" id="err-bonus" role="alert" hidden></p></div>
+        <div><label for="p-inps">Aliquota INPS dipendente (9,19% nelle aziende fino a 15 dipendenti)</label><div class="field"><input id="p-inps" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="25" step="any" value="9.49" aria-describedby="err-inps"><span>%</span></div><p class="param-err" id="err-inps" role="alert" hidden></p></div>
+        <div><label for="p-imp">Imposta sostitutiva</label><div class="field"><input id="p-imp" type="number" inputmode="decimal" enterkeyhint="done" min="0" max="50" step="any" value="1" aria-describedby="err-imp"><span>%</span></div><p class="param-err" id="err-imp" role="alert" hidden></p></div>
       </div>
     </details>
 
@@ -195,7 +196,7 @@
 
 <script src="assets/bandi-dati.js?v=20270101-1353"></script>
 <script src="assets/bandi.js?v=2.1.6"></script>
-<script src="assets/app.js?v=2.1.9"></script>
+<script src="assets/app.js?v=2.1.10"></script>
 <script src="assets/premio.js?v=2.1.10"></script>
 <script src="assets/guida.js?v=2.1.15"></script>
 </body>
